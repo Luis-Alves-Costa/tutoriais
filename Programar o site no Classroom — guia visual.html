@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Programar o site no Classroom — guia visual</title>
+<style>
+:root{--bg:#eef1f5;--fg:#1d232b;--mut:#66707c;--card:#fff;--ac:#c96442;--nv:#17233a;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191e;--fg:#e9edf2;--mut:#9aa4b0;--card:#1f252c}}
+:root[data-theme="dark"]{--bg:#15191e;--fg:#e9edf2;--mut:#9aa4b0;--card:#1f252c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px;max-width:860px;margin-inline:auto}
+h1{font:700 1.3rem Georgia,serif;margin:4px 0 10px}
+.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card h2{font:700 1.1rem Georgia,serif;margin:14px 0 8px}.card h2:first-child{margin-top:0}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button,.ctl button{font:inherit;font-weight:600;padding:12px 16px;border-radius:12px;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;flex:1 1 130px}
+.opts button[aria-pressed=true],.ctl button.p{background:var(--fg);color:var(--bg)}
+#go{width:100%;margin-top:16px;padding:16px;font-size:1.15rem;border:0;border-radius:40px;background:#f0ad2c;color:var(--nv);font-weight:700;cursor:pointer}
+#go:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #f0ad2c;outline-offset:2px}
+.hide{display:none!important}
+#wrap{position:relative;width:100%;aspect-ratio:8/5;overflow:hidden;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);background:#dfe4ea}
+#stage{position:absolute;left:0;top:0;width:800px;height:500px;transform-origin:0 0;font-size:14px;color:#1f1f1f;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:filter 3.5s ease-in,opacity 3.5s ease-in}
+#stage.dis{filter:blur(10px) brightness(1.8) saturate(.4);opacity:0}
+#scr{position:absolute;inset:0}
+#hand{position:absolute;left:820px;top:300px;font-size:42px;z-index:40;transition:left .85s cubic-bezier(.4,.1,.2,1),top .85s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));pointer-events:none;line-height:1}
+.rip{position:absolute;width:16px;height:16px;border-radius:50%;border:3px solid #f0ad2c;z-index:39;pointer-events:none;animation:rp .5s ease-out forwards}
+@keyframes rp{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(2.8);opacity:0}}
+#toast{position:absolute;left:50%;bottom:20px;transform:translate(-50%,30px);background:#323232;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:all .4s;z-index:30;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#end{position:absolute;inset:0;z-index:60;background:rgba(23,35,58,.9);color:#fff3cf;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 34px Georgia,serif;opacity:0;pointer-events:none;transition:opacity 1s}
+#end.on{opacity:1}
+#cap{min-height:4.2em;margin:12px 2px 6px;font-size:1.1rem;font-weight:600}#cap .v{color:var(--ac)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+/* mocks */
+.bw{position:absolute;inset:0;background:#dee1e6}.tb{height:36px;padding:8px 0 0 10px}.tab{background:#fff;border-radius:8px 8px 0 0;padding:8px 16px;font-size:12px}
+.ad{background:#fff;padding:6px 12px;height:34px}.ad i{display:block;font-style:normal;background:#f1f3f4;border-radius:14px;padding:5px 14px;font-size:13px;min-height:24px}
+.pgx{position:absolute;top:70px;left:0;right:0;bottom:0;background:#f5f4ee;text-align:center;overflow:hidden}
+.lg{width:270px;margin:24px auto 0}.lg h3,.dlp h3{font:700 22px Georgia,serif;margin:6px 0}.lo{font-size:34px;color:#c96442}.lg small{color:#777;display:block}
+.in{border:1px solid #ccc;border-radius:8px;padding:8px 10px;min-height:36px;background:#fff;margin:8px 0;text-align:left;word-break:break-all}
+.btn{border-radius:10px;padding:9px 12px;border:1px solid #ccc;background:#fff;font-weight:600;margin:6px 0;text-align:center;transition:.15s}.btn.p{background:#c96442;color:#fff;border-color:#c96442}.hit{filter:brightness(.85);transform:scale(.96)}
+.dlp{padding-top:60px}.big{display:inline-block;padding:16px 26px;font-size:17px}
+.dlg{position:absolute;left:200px;top:110px;width:400px;background:#f3f3f3;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:16px;z-index:20}
+.pa{margin:10px 0;background:#fff;padding:8px;border-radius:6px}.pa u{background:#cfe0fb;padding:2px 8px;border-radius:4px;text-decoration:none}
+.fi{display:inline-block;margin-top:60px;padding:16px;border-radius:10px;background:#fff;font-size:13px}.fi span{font-size:40px}
+.ph{position:absolute;left:280px;top:12px;width:240px;height:476px;border:7px solid #111;border-radius:32px;background:#fff;overflow:hidden;font-size:12px}
+.ps{position:absolute;inset:20px 0 0;overflow:hidden;background:#f5f4ee;text-align:center}.ph .lg{width:200px;margin-top:16px}.ph .gr{font-size:21px}
+.hm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:30px 14px;background:linear-gradient(#bcd2f0,#f3d9c4);height:100%;align-content:start}
+.ico{font-size:30px}.ico small{display:block;font-size:10px}.ico.cl{color:#c96442}
+.sh{font:700 18px Georgia,serif;padding:14px}.sf{margin:0 14px;border-radius:10px;background:#e9e9ee;padding:9px;text-align:left;min-height:34px}
+.ap{display:flex;gap:10px;align-items:center;padding:18px 14px;text-align:left;transition:opacity .5s}.ap .ic{width:42px;height:42px;border-radius:10px;background:#c96442;color:#fff;font-size:26px;display:grid;place-items:center}.ap small{display:block;color:#777}.ap div:nth-child(2){flex:1}
+.gb{background:#1a73e8;color:#fff;font-weight:700;padding:6px 12px;border-radius:14px}
+.ch{position:relative;height:100%}.gr{position:absolute;top:24%;left:0;right:0;font:28px Georgia,serif;color:#3d3929}.gr b{color:#c96442}
+.ms{position:absolute;top:8px;left:12px;right:12px;bottom:100px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-align:left}
+.um{align-self:flex-end;background:#e9e6dc;border-radius:14px;padding:8px 12px;max-width:88%}.am{display:flex;gap:8px;font-family:Georgia,serif;line-height:1.4}.am b{color:#c96442}
+.pb{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid #e0ddd3;border-radius:16px;padding:8px 10px;text-align:left}
+.pt{min-height:38px;max-height:160px;overflow:hidden}.addrb{margin:10px 0;background:#17233a;color:#f0ad2c;font:700 20px Georgia,serif;padding:8px;border-radius:8px;text-align:center}.pt:empty::before{content:"Como posso ajudar hoje?";color:#a8a397}
+.pr{display:flex;justify-content:space-between}.pp{border:1px solid #e0ddd3;border-radius:8px;width:26px;height:26px;display:grid;place-items:center}.sd{width:28px;height:28px;border-radius:8px;background:#c96442;color:#fff;display:grid;place-items:center;opacity:.5}.sd.hit{opacity:1}
+.fcard{display:flex;align-items:center;gap:10px;border:1px solid #e0ddd3;border-radius:12px;padding:8px 10px;background:#fff;animation:glow 1.4s ease-in-out infinite}.fcard .fic{width:38px;height:44px;border-radius:6px;background:#2764d8;color:#fff;display:grid;place-items:center;font:700 10px system-ui}.ftx{flex:1}.ftx small{display:block;color:#2e7d4f;font-weight:700}.fdl{width:30px;height:30px;border-radius:50%;background:#e8eaed;display:grid;place-items:center}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(240,173,44,0)}50%{box-shadow:0 0 0 6px rgba(240,173,44,.55),0 0 26px rgba(240,173,44,.7)}}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.25);padding:14px;z-index:20;text-align:left}.sheet .pa{margin:10px 0;background:#f1f1f1;padding:8px;border-radius:6px}
+.qa{position:absolute;inset:0;background:#f5f4ee;padding:24px 50px}.cb{display:flex;gap:12px;font:16px/1.45 Georgia,serif;background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.cb b{color:#c96442}.cb .fl{color:#c96442;font-size:26px}
+.ob{display:flex;gap:14px;margin-top:16px}.ob .btn{flex:1;padding:14px}
+.pl{position:absolute;inset:0;background:#eaf0f7;padding:22px 40px;display:flex;gap:20px}.pc{flex:1;background:#fff;border:2px solid #c9d4e3;border-radius:14px;padding:16px;transition:.2s}.pc.sel{border-color:#c96442;box-shadow:0 0 0 4px rgba(201,100,66,.25)}
+.pc h3{font:700 26px Georgia,serif;margin:0}.pc>b{color:#c96442}.pc ul{padding-left:18px;margin:10px 0 0;line-height:1.5}
+
+.ks{position:absolute;inset:0;background:#f3f6f8;text-align:left}.kh{height:46px;background:#1d1d1b;color:#fff;display:flex;align-items:center;padding:0 18px;font-weight:700}.kh b{color:#00a88e;margin-right:8px}
+.kc{width:320px;margin:30px auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.1)}.kc h3{font:700 20px Georgia,serif;margin:0 0 6px}.kc small{color:#666}.kc p{margin:8px 0}
+.kb{background:#00a88e!important;color:#fff!important;border-color:#00a88e!important}.ok{color:#2e7d4f;font-weight:700}
+.wz{position:absolute;left:170px;top:70px;width:460px;background:#fff;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:20;overflow:hidden;text-align:left}.wh{background:#00a88e;color:#fff;font-weight:700;padding:10px 16px}.wb{padding:16px}
+.bx{display:inline-block;width:18px;height:18px;border:2px solid #00a88e;border-radius:4px;vertical-align:-4px;margin-right:6px;text-align:center;line-height:14px;color:#00a88e;font-weight:700}
+.pr2{height:14px;background:#e1e6e8;border-radius:8px;overflow:hidden;margin:14px 0}.pr2 i{display:block;height:100%;width:0;background:#00a88e;transition:width .4s}
+.ap2{position:absolute;left:90px;top:40px;width:620px;height:420px;background:#fff;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}.ah{background:#00a88e;color:#fff;font-weight:700;padding:10px 16px}.ab2{position:absolute;top:40px;left:0;right:0;bottom:0}
+.sdb{position:absolute;left:0;top:0;bottom:0;width:140px;background:#f1f4f5;padding:10px;text-align:left}.sdb div{padding:9px 10px;border-radius:8px}.sdb .on{background:#d3efe9;font-weight:700}
+.mn{position:absolute;left:156px;right:16px;top:12px;bottom:10px;text-align:left}.mn h3{font:700 22px Georgia,serif;margin:0 0 6px}.bl{background:#f1f4f5;border-radius:10px;padding:14px;margin-top:10px}
+.row{padding:10px 12px;border:1px solid #dde3e6;border-radius:8px;margin:6px 0}.row.sel{border-color:#00a88e;background:#e4f6f2}.wc{text-align:center;padding-top:70px}.wc h3{font:700 24px Georgia,serif}
+.keyb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(240,173,44,.15);border-left:5px solid #f0ad2c;border-radius:8px;padding:12px 14px;margin:12px 0}.keyb b{font:700 1.15rem Georgia,serif;letter-spacing:.5px;word-break:break-all}
+.keyb button{font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}.card ol{padding-left:22px;line-height:1.8}
+.ctl button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+
+.mac .ah{background:#e8e8ea;color:#222}.dsm .ah{background:#0b5cad}.bb{background:#0b5cad!important;color:#fff!important;border-color:#0b5cad!important}.bad{color:#c0392b;font-weight:700}
+.tm{background:#1e1e1e;color:#e6e6e6;font:13px/1.5 ui-monospace,Menlo,monospace;padding:14px;text-align:left}.tm pre{margin:4px 0 12px;white-space:pre-wrap;font:inherit;color:#9fd}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}details code{display:block;background:rgba(127,127,127,.18);border-radius:6px;padding:6px 10px;margin:6px 0;font-weight:600}
+.card ul{padding-left:22px;line-height:1.7}
+
+.hero3{background:linear-gradient(135deg,#17233a,#c96442);color:#fff3cf;border-radius:14px;padding:24px;text-align:center;margin-bottom:12px}.hero3 h2{font:700 1.5rem Georgia,serif;margin:0 0 6px;color:#fff3cf}.hero3 p{margin:0;color:#fde7d6}
+#nm{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--fg);background:transparent;color:var(--fg);width:100%;max-width:320px}
+.ghw{position:absolute;inset:0;background:#fff;text-align:left}.ghh{height:46px;background:#24292f;color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;font-weight:700}.ghh #pl{margin-left:auto;font-size:20px}.av{width:26px;height:26px;border-radius:50%;background:#c96442;display:grid;place-items:center}
+.gb2{background:#2da44e!important;color:#fff!important;border-color:#2da44e!important}.hero2{text-align:center;padding:60px 30px}.hero2 h3{font:700 28px Georgia,serif;margin:0 0 18px}
+.mnu{position:absolute;top:44px;right:52px;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-weight:600;z-index:5}
+.dz{border:3px dashed #8c959f;border-radius:14px;padding:36px;text-align:center;margin:14px 20px;background:#f6f8fa}.dz u{color:#0969da}
+.tabs2{display:flex;gap:18px;padding:10px 20px;border-bottom:1px solid #d0d7de;font-weight:600}.tabs2 span.on{border-bottom:3px solid #c96442}
+.site{position:absolute;inset:0;background:linear-gradient(135deg,#fde7d6,#d9ecff);display:grid;place-items:center;text-align:center}.site h3{font:700 34px Georgia,serif;margin:0;color:#17233a}.site p{color:#c96442;font-weight:700}
+.bub{position:absolute;width:120px;height:92px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2);display:grid;place-items:center;font-size:34px;text-align:center;transition:.3s}.bub small{display:block;font:600 12px system-ui}.bub.on{background:#f0ad2c;transform:scale(1.12)}
+.lnk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#17233a;color:#f0ad2c;font:700 17px Georgia,serif;padding:14px 20px;border-radius:30px;box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap}
+#end{overflow:hidden}.cf{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.5s linear infinite}@keyframes fall{to{transform:translateY(540px) rotate(540deg)}}
+
+.crh{height:46px;background:#fff;border-bottom:1px solid #dadce0;display:flex;align-items:center;padding:0 16px;gap:10px;font-weight:700}
+.cc{display:inline-block;width:210px;border-radius:10px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.25);margin:10px;background:#fff;vertical-align:top;text-align:left}.cc div{padding:12px}.cc .bn{background:#1967d2;color:#fff;height:76px;font-weight:700}.cc .bn.g{background:#188038}
+.ghc{background:#fff;border:1px solid #dadce0;border-radius:10px;padding:12px}.ghc small{color:#5f6368}.edl{position:absolute;left:24px;top:62px;width:480px}.edr{position:absolute;right:20px;top:62px;width:230px}
+.att{border:1px solid #dadce0;border-radius:8px;padding:8px 10px;margin:8px 0;display:flex;gap:10px;align-items:center;background:#fff}.gbtn{background:#1a73e8!important;color:#fff!important;border-color:#1a73e8!important}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}.fg label{font-size:.85rem;color:var(--mut);display:block}.fg select option{color:#000;background:#fff}.fg input,.fg select{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--fg);background:transparent;color:var(--fg);width:100%}
+.ttw{position:absolute;left:60px;top:50px;width:680px;background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:25;padding:10px 12px;text-align:left}.ttg{display:grid;grid-template-columns:54px repeat(5,1fr);gap:3px;font-size:10px;margin-top:6px}.ttg div{min-height:26px;border-radius:5px;padding:2px 4px;line-height:1.15}.ttg .hd{font-weight:700;text-align:center;min-height:0}.ttg .tm{color:#5f6368;text-align:right}.ttg .k{background:#d9f2b0}.ttg .fn{background:#f0c8b6}.ttg .pk{outline:3px solid #f0ad2c;background:#fff3cf}
+</style>
+</head>
+<body>
+<h1>Programar o site no Classroom: guia visual</h1>
+<div class="card" id="setup">
+  <div class="hero3"><h2>O site está online. Agora, que chegue aos alunos à hora certa.</h2><p>Vamos criar um trabalho no Google Classroom, juntar o link do GitHub e programá-lo para aparecer sozinho no dia e hora que escolheres.</p></div>
+  <h2>Personaliza o guia</h2><p style="margin:0 0 6px;color:var(--mut)">Ao escolheres o teu nome, só aparecem as tuas turmas e o teu horário.</p>
+  <div class="fg">
+    <div><label for="nm">Quem és tu? Escolhe o teu nome</label><select id="nm"><option value="Andreia">Andreia</option><option value="Laura">Laura</option><option value="Sónia">Sónia</option></select></div>
+    <div><label for="cls">Turma</label><select id="cls"></select></div><div><label for="aud">Para quem?</label><select id="aud"><option value="todos">Toda a turma</option><option value="alguns">Só alguns alunos</option><option value="recup">Recuperação de módulos (só um aluno)</option></select></div>
+    <div><label for="ttl">Título do trabalho</label><input id="ttl" value="Trabalho de aula no telemóvel" autocomplete="off"></div>
+    <div><label for="ins">Instruções para os alunos</label><input id="ins" value="Abre o link no telemóvel e faz o desafio: usa IA para resolver o trabalho de aula." autocomplete="off"></div>
+    <div><label for="aula">Publicar na aula de…</label><select id="aula"></select></div>
+    <div><label for="due">Data de entrega</label><input id="due" value="7 dez. 2026" autocomplete="off"></div>
+    <div><label for="ln">Link do site (opcional)</label><input id="ln" placeholder="https://o-teu-utilizador.github.io/o-meu-site/" autocomplete="off"></div>
+  </div>
+  <h2>O que vais ver, com a mãozinha</h2>
+  <ul><li>Abrir a turma certa, com a conta da escola</li><li>Criar o trabalho («Assignment»)</li><li>Juntar o link do GitHub</li><li>Programar o dia e a hora</li><li>Verificar, editar e enviar a mais turmas</li><li>O que os alunos veem no telemóvel</li></ul>
+  <button id="go">▶ Ver o guia</button>
+</div>
+<div id="play" class="hide">
+  <div class="ctl" id="chs" style="margin-bottom:8px"></div>
+  <div id="wrap"><div id="stage"><div id="scr"></div><div id="hand">👆</div><div id="toast"></div><div id="end"></div></div></div>
+  <div id="cap"></div>
+  <div class="ctl"><button class="p" id="pz">⏸ Pausa</button><button id="rs">↺ Recomeçar</button><button id="bk">← Voltar ao início</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),E=s=>typeof s==='string'?$(s):s,st=$('#stage'),sc=$('#scr'),hd=$('#hand'),S={};
+let cur=0,paused=false,N='',low='';
+const sl=async ms=>{const t=cur;await new Promise(r=>setTimeout(r,ms));while(paused)await new Promise(r=>setTimeout(r,120));if(t!==cur)throw 0};
+const put=h=>{sc.innerHTML=h},cap=(t,w)=>{$('#cap').innerHTML=(w?'<span class=v>'+w+'</span> ':'')+t},say=t=>cap('«'+t+'»','🟠 Claude:');
+const tt=t=>{const e=$('#toast');e.textContent=t||'';e.classList.toggle('on',!!t)};
+function fit(){st.style.transform='scale('+$('#wrap').clientWidth/800+')'}addEventListener('resize',fit);
+async function mv(s){const a=E(s).getBoundingClientRect(),b=st.getBoundingClientRect(),k=b.width/800,x=(a.left+a.width/2-b.left)/k,y=(a.top+a.height/2-b.top)/k;hd.style.left=x-13+'px';hd.style.top=y-4+'px';await sl(950);return[x,y]}
+async function tp(s,n=1){const[x,y]=await mv(s),e=E(s);for(let i=0;i<n;i++){const r=document.createElement('div');r.className='rip';r.style.left=x+'px';r.style.top=y+'px';st.appendChild(r);setTimeout(()=>r.remove(),600);e.classList.add('hit');await sl(300);if(e.id!=='fo')e.classList.remove('hit')}await sl(250)}
+async function ty(s,t,sp=60){const e=E(s);e.textContent='';for(const c of t){e.textContent+=c;await sl(sp)}await sl(300)}
+const pcw=(a,b)=>`<div class=bw><div class=tb>${S.w==='mac'?'<span style="margin-right:12px;font-size:11px">🔴🟡🟢</span>':''}<span class=tab>Navegador</span></div><div class=ad><i id=addr>${a}</i></div><div class=pgx id=pg>${b||''}</div></div>`;
+const h=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let CLS,TTL,INS,WHEN,DUE,LNK,ATT,AUD,AULA,WHO;
+const ph=b=>`<div class=ph><div class=ps id=ps>${b}</div></div>`;
+const crp=(b,u,r)=>`<div class=ghw style="background:#f8f9fa"><div class=crh>🎓 Classroom${r||''}${u?`<b class=av style="margin-left:auto">${h(N[0].toUpperCase())}</b>`:''}</div>${b}</div>`;
+const ct=a=>`<div class=tabs2 style="background:#fff"><span>Stream</span><span id=cw class="${a?'on':''}">Classwork</span><span id=pp>People</span><span>Grades</span></div>`;
+const edit=(o={})=>crp(`<div class=edl><div class=ghc><small>Title</small><div class=in id=tl>${h(o.t||'')}</div><small>Instructions (optional)</small><div class=in id=ins style="min-height:64px;font-size:12px">${h(o.i||'')}</div><div id=atz>${o.a||''}</div><div class=row id=lk>📎 Attach › <b>🔗 Link</b></div></div></div><div class=edr><div class=ghc><small>For</small><div class=in id=fr style="padding:6px">${h(CLS)} ▾<br>${o.w||WHO} ▾</div><small>Due</small><div class=in id=dd style="padding:6px">${o.d||'No due date'}</div><small>Points</small><div class=in style="padding:6px">100</div></div></div>`,0,`<span id=asg style="margin-left:auto;display:flex;gap:2px"><b class="btn gbtn" style="margin:0;padding:6px 14px">Assign</b><b class="btn gbtn" id=dn2 style="margin:0;padding:6px 10px">▾</b></span>`);
+const win2=(a)=>{put(pcw(a,''))};
+async function c1(){
+  win2('');say(`${N}, vamos programar o link do teu site num trabalho do Classroom, para aparecer sozinho aos alunos no dia e hora que escolheres. Abre o navegador e escreve o endereço.`);await sl(6500);
+  await tp('#addr');await ty('#addr','classroom.google.com');tt('🌐 Endereço: classroom.google.com');
+  $('#pg').innerHTML=crp(`<div class=kc style="width:340px;margin:40px auto;text-align:center"><h3>Escolhe uma conta</h3><div class=row id=a1>👤 ${h(N)} · conta da escola</div><div class=row>👤 ${h(N)} · conta pessoal</div></div>`,0);
+  say(`Entra com a conta da escola, a que tem as tuas turmas. Se escolheres a pessoal, as turmas não aparecem.`);await sl(6000);await tp('#a1');tt();
+  $('#pg').innerHTML=crp(`<div style="padding:14px 20px"><b>As tuas turmas</b><br>${Object.keys(DATA[N].c).map((k,i)=>`<div class=cc ${k===CLS?'id=cl':''}><div class="bn ${i%2?'g':''}">${h(k)}<br><small>Turma</small></div><div>&nbsp;</div></div>`).join('')}</div>`,1);
+  say(`Estas são as tuas turmas, ${N}: só aparecem as tuas. Carrega na turma que vai receber o trabalho: «${CLS}».`);await sl(4500);await tp('#cl');
+  $('#pg').innerHTML=crp(`${ct(0)}<div style="padding:30px;text-align:center"><h3 style="font:700 24px Georgia,serif;margin:0">${h(CLS)}</h3><p style="color:#5f6368">Aqui ficam os avisos da turma (Stream).</p></div>`,1);
+  say(`Dentro da turma, carrega no separador «Classwork» (trabalhos da turma).`);await sl(4500);await tp('#cw');await sl(800)}
+async function c2(){
+  win2('classroom.google.com');$('#pg').innerHTML=crp(`${ct(1)}<div style="padding:16px 24px"><div class="btn gbtn" id=cr style="width:110px;display:inline-block">＋ Create</div><p style="color:#5f6368">Ainda não há trabalhos.</p></div>`,1);
+  say(`Estás no «Classwork», onde ficam os trabalhos. Carrega em «Create» (criar).`);await sl(4500);await tp('#cr');
+  $('#pg').insertAdjacentHTML('beforeend',`<div class=mnu style="left:30px;right:auto;top:100px;line-height:2.1"><div id=as><b>Assignment</b></div><div>Quiz assignment</div><div>Question</div><div>Material</div><div>Reuse post</div><div>Topic</div></div>`);
+  say(`Escolhe «Assignment» (trabalho).`);await sl(3000);await tp('#as');
+  $('#pg').innerHTML=edit();say(`Dá um título ao trabalho e escreve as instruções para os alunos.`);await sl(3500);
+  await tp('#tl');await ty('#tl',TTL,55);await tp('#ins');await ty('#ins',INS,25);await sl(1500)}
+async function c3(){
+  win2('classroom.google.com');$('#pg').innerHTML=edit({t:TTL,i:INS});
+  say(`Agora juntamos o link do teu site. Em «Attach», carrega em «Link».`);await sl(4500);await tp('#lk');
+  sc.insertAdjacentHTML('beforeend',`<div class=dlg id=dg><b>Add link</b><div class=in id=ur></div><div class="btn gbtn" id=al>Add link</div></div>`);
+  say(`Cola aqui o endereço que copiaste no GitHub (Ctrl+V, ou ⌘+V no Mac).`);await sl(4500);await tp('#ur');await ty('#ur',LNK,35);await tp('#al');$('#dg').remove();
+  $('#atz').innerHTML=ATT;say(`Pronto: o link aparece como anexo. Os alunos vão tocar nele para abrir o teu site.`);await sl(5500)}
+async function c4(){
+  win2('classroom.google.com');$('#pg').innerHTML=edit({t:TTL,i:INS,a:ATT});
+  say(`A data de entrega é opcional: carrega em «Due» e escolhe o dia.`);await sl(4500);await tp('#dd');
+  $('#pg').insertAdjacentHTML('beforeend',`<div class=mnu style="left:auto;right:30px;top:190px"><b>Select date</b><div class=row id=dp>${h(DUE)}</div></div>`);await sl(1000);await tp('#dp');$('.mnu').remove();$('#dd').textContent=DUE;
+  say(`Agora o passo principal: em vez de «Assign», carrega na setinha ▾ ao lado.`);await sl(5000);await tp('#dn2');
+  $('#pg').insertAdjacentHTML('beforeend',`<div class=mnu style="right:20px;top:50px;line-height:2.1"><div>Assign</div><div id=sch><b>Schedule</b></div><div>Save draft</div></div>`);
+  say(`Escolhe «Schedule» (programar).`);await sl(3500);await tp('#sch');$('.mnu').remove();
+  sc.insertAdjacentHTML('beforeend',ttHTML());
+  say(`Em vez de escrever a data, abre-se o teu horário. Carrega na aula em que queres que o trabalho apareça: ${CLS}, ${DAYS[AULA.split('.')[0]]}-feira às ${SLOTS[AULA.split('.')[1]]}.`);await sl(8000);await tp('#tc');$('#sd').textContent='📅 '+WHEN;await sl(1500);await tp('#sb2');$('#ttw').remove();
+  $('#pg').innerHTML=crp(`${ct(1)}<div style="padding:16px 24px"><div class=row>📄 <b>${h(TTL)}</b><span style="float:right;color:#b06000;font-weight:700">⏰ Scheduled: ${h(WHEN)}</span><br><small style="color:#5f6368">${WHO}</small></div></div>`,1);
+  tt('✔ Trabalho programado');say(`Programado, ${N}! O trabalho aparece sozinho aos alunos na hora marcada (pode haver um atraso até 5 minutos).`);await sl(6500);tt()}
+async function c5(){
+  win2('classroom.google.com');$('#pg').innerHTML=crp(`${ct(1)}<div style="padding:16px 24px"><div class=row>📄 <b>${h(TTL)}</b><span style="float:right"><b style="color:#b06000">⏰ ${h(WHEN)}</b> &nbsp;<span id=mo2>⋮</span></span></div></div>`,1);
+  say(`Para mudar a data ou o texto, carrega nos três pontos ⋮ do trabalho e escolhe «Edit». Enquanto não chega a hora, podes alterar à vontade.`);await sl(6500);await tp('#mo2');
+  $('#pg').insertAdjacentHTML('beforeend',`<div class=mnu style="right:30px;top:100px;line-height:2.1"><div id=ed2><b>Edit</b></div><div>Delete</div></div>`);await sl(1500);await tp('#ed2');
+  $('#pg').innerHTML=edit({t:TTL,i:INS,a:ATT,d:DUE});
+  say(`Queres enviar a mais turmas? Em «For», marca as turmas.`);await sl(4000);await tp('#fr');
+  $('#pg').insertAdjacentHTML('beforeend',`<div class=mnu style="left:auto;right:30px;top:170px;line-height:2.1"><div>☑ ${h(CLS)}</div><div id=o2>☐ Outra turma</div></div>`);await sl(1000);await tp('#o2');$('#o2').textContent='☑ Outra turma';
+  tt('⚠ Com várias turmas, «Schedule» pode ficar desativado');
+  say(`Atenção: com várias turmas, o «Schedule» pode ficar desativado. Nesse caso, programa numa turma e, nas outras, usa Create › «Reuse post», ou grava como rascunho e programa em cada turma.`);await sl(10000);tt()}
+async function c6(){
+  put(ph(`<div class=crh style="font-size:13px">🎓 Classroom</div><div style="padding:10px;text-align:left"><small>${h(CLS)}</small><div class=row style="margin:6px 0"><b>📄 ${h(TTL)}</b><br><small>Novo trabalho · Entrega ${h(DUE)}</small></div><div class=row id=pa style="margin:6px 0">🌐 <b>O teu site</b><br><small>${h(LNK.replace(/^https?:\/\//,''))}</small></div></div>`));
+  say(`No dia e hora marcados, ${AUD==='todos'?'os alunos veem':AUD==='recup'?'só o aluno escolhido vê':'só os alunos escolhidos veem'} o trabalho no telemóvel, na app Classroom ou no navegador. Tocam no link…`);await sl(6500);await tp('#pa');
+  $('#ps').innerHTML=`<div class=site><div><h3 style="font-size:21px;padding:0 10px">${h(N)} já sabe fazer sozinh${'o/a'}</h3><p>✨ O teu ficheiro, agora na internet ✨</p></div></div>`;
+  say(`…e abre o teu site, pronto a usar no telemóvel. É isto que os alunos vão ver.`);await sl(6500)}
+const SLOTS=['08:15','09:10','10:15','11:10','12:05','13:00','14:00','14:50','16:00','16:45'],DAYS=['segunda','terça','quarta','quinta','sexta'],NEXT=['30 nov. 2026','1 dez. 2026','2 dez. 2026','3 dez. 2026','4 dez. 2026'];
+const DATA={
+Andreia:{c:{'FQ.A · 10º C':'0.2 0.3 1.1 3.2 3.3 3.4','FQ.A · 11º C':'0.5 0.6 0.7 1.2 1.3 2.5 2.6'},f:{'Adjunta da Direção':'0.0 0.1 1.0 2.0 2.1 2.2 2.3 3.1','Centro Qualifica':'1.6 1.7 1.8 3.6 3.7 3.8'}},
+Laura:{c:{'MACS · 10º B':'1.3 1.4 2.5 2.6 4.0 4.1','MACS · 11º B':'1.0 1.1 3.3 3.4 4.6 4.7','M.A · 12º C':'2.2 2.3 3.0 3.1 4.2 4.3','MATEM · 11 DESP':'2.0 3.2 4.4','MATEM · 11 PGD':'2.0 3.2 4.4','RA MAT A · 12º C':'1.2'},f:{'Direção de Turma':'2.7 2.8 4.8','RDM':'2.1 4.9'}},
+'Sónia':{c:{'MATEM · 11 PMUL':'1.2 1.3 3.4','MATEM · 7º A':'1.4 2.2 2.3 3.3'},f:{'Adjunta da Direção':'0.2 0.3 0.4 0.6 0.7 2.4 3.2','Coordenação Centro Qualifica':'1.6 1.7 4.2 4.3 4.4 4.6 4.7 4.8','Coordenação EFA':'2.6 2.7 2.8'}}};
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),pts=s=>s.split(' ').map(x=>x.split('.').map(Number));
+function ttHTML(){const D=DATA[N],m={};
+  for(const [g,k] of [['c','k'],['f','fn']])for(const lab in D[g])for(const [d,s] of pts(D[g][lab]))(m[d+'.'+s]=m[d+'.'+s]||[]).push([lab,k]);
+  let g='<div></div>'+DAYS.map(x=>`<div class=hd>${x.slice(0,3)}</div>`).join('');
+  SLOTS.forEach((t,s)=>{g+=`<div class=tm>${t}</div>`;for(let d=0;d<5;d++){const a=m[d+'.'+s],pk=a&&(d+'.'+s)===AULA;g+=a?`<div ${pk?'id=tc':''} class="${a[0][1]} ${pk?'pk':''}">${a.map(x=>h(x[0])).join(' + ')}</div>`:'<div></div>'}});
+  return `<div class=ttw id=ttw><b>🗓 O teu horário · ${h(N)}</b><div class=ttg>${g}</div><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span class=in id=sd style="margin:0;flex:1">Escolhe a aula no horário</span><div class="btn gbtn" id=sb2 style="margin:0">Schedule</div></div></div>`}
+function fillCls(){const D=DATA[$('#nm').value];$('#cls').innerHTML=Object.keys(D.c).map(k=>`<option>${h(k)}</option>`).join('');fillAula()}
+function fillAula(){const D=DATA[$('#nm').value];$('#aula').innerHTML=pts(D.c[$('#cls').value]).map(([d,s])=>`<option value="${d}.${s}">${DAYS[d]}-feira ${SLOTS[s]} · ${NEXT[d]}</option>`).join('')}
+async function cw(){
+  const ST=['Aluno 01','Aluno 02','Aluno 03','Aluno 04','Aluno 05','Aluno 06','Aluno 07','Aluno 08'],pk=AUD==='recup'?[3]:[1,4,6];
+  win2('classroom.google.com');$('#pg').innerHTML=crp(`${ct(1)}<div style="padding:16px 24px;color:#5f6368">${h(CLS)} · Classwork</div>`,1);
+  say(`${N}, agora vais escolher quem recebe o trabalho. Primeiro, espreita a turma: carrega em «People» (pessoas).`);await sl(5500);await tp('#pp');
+  $('#pg').innerHTML=crp(`${ct(0)}<div style="padding:10px 24px;columns:2"><b>Alunos · ${h(CLS)}</b>${ST.map((x,i)=>`<div class=row id=s${i} style="break-inside:avoid;margin:4px 0">👤 ${x}</div>`).join('')}</div>`,1);
+  say(`Estes são os alunos da turma (nomes fictícios, só para o exemplo).`);await sl(3000);await mv('#s0');await mv('#s7');await sl(600);
+  $('#pg').innerHTML=edit({t:TTL,i:INS,a:ATT,w:'All students'});
+  say(AUD==='todos'?`Para enviar a toda a turma, deixa «All students» marcado. Carrega em «For» para confirmar.`:AUD==='recup'?`Recuperação de módulos: o trabalho vai só para o aluno que precisa. Carrega em «For».`:`O trabalho é só para alguns alunos. Carrega em «For».`);await sl(5500);await tp('#fr');
+  $('#pg').insertAdjacentHTML('beforeend',`<div class=mnu id=fm style="left:auto;right:20px;top:110px;line-height:1.7;font-size:12px"><div id=al>☑ All students</div>${ST.map((x,i)=>`<div id=c${i}>☐ ${x}</div>`).join('')}</div>`);await sl(1200);
+  if(AUD!=='todos'){await tp('#al');$('#al').textContent='☐ All students';for(const i of pk){await tp('#c'+i);$('#c'+i).textContent='☑ '+ST[i]}}else await tp('#al');
+  await sl(1000);$('#fm').remove();$('#fr').innerHTML=`${h(CLS)} ▾<br>${WHO} ▾`;
+  say(AUD==='todos'?`Toda a turma recebe o trabalho.`:AUD==='recup'?`Pronto: só o ${ST[3]} recebe o trabalho. Ideal para recuperar módulos.`:`Pronto: só ${pk.length} alunos recebem o trabalho.`);await sl(5500)}
+const CH=[['1 · Abrir a turma',c1],['2 · Criar o trabalho',c2],['3 · Juntar o link',c3],['4 · Para quem?',cw],['5 · Programar (horário)',c4],['6 · Editar e mais turmas',c5],['7 · Vista dos alunos',c6]];
+CH.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>run(i);$('#chs').appendChild(b)});
+const mark=j=>[...$('#chs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+async function fin(){say(`Está tudo pronto, ${N}! O trabalho vai aparecer sozinho aos alunos, à hora certa.`);await sl(3500);st.classList.add('dis');cap('');await sl(3800);
+  const cf=Array.from({length:40},(_,i)=>`<i class=cf style="left:${i*2.5}%;background:${['#f0ad2c','#c96442','#00a88e','#0b5cad'][i%4]};animation-delay:${(i%8)*.15}s"></i>`).join('');
+  $('#end').innerHTML=`${cf}Trabalho programado, ${h(N)} 🎉<small style="font:18px system-ui;color:#f0ad2c;margin-top:12px">${h(WHEN)} · ${h(CLS)} · ${WHO}</small>`;$('#end').classList.add('on')}
+async function run(i=0){
+  ++cur;paused=false;$('#pz').textContent='⏸ Pausa';st.classList.remove('dis');$('#end').classList.remove('on');hd.style.left='820px';tt();cap('');
+  const v=(id,d)=>$('#'+id).value.trim()||d;
+  N=v('nm','Andreia');CLS=$('#cls').value;AUD=$('#aud').value;AULA=$('#aula').value;WHO=AUD==='todos'?'All students':AUD==='recup'?'1 student':'3 students';TTL=v('ttl','Trabalho de aula no telemóvel');INS=v('ins','Abre o link no telemóvel e faz o desafio.');{const[a,b]=AULA.split('.');WHEN=NEXT[a]+', '+SLOTS[b]}DUE=v('due','7 dez. 2026');
+  low=N.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')||'andreia';
+  LNK=v('ln',`https://${low}.github.io/o-meu-site/`);ATT=`<div class=att>🌐<div><b>O teu site</b><br><small>${h(LNK.replace(/^https?:\/\//,''))}</small></div></div>`;fit();
+  try{for(let j=i;j<CH.length;j++){mark(j);await CH[j][1]()}await fin()}catch(e){if(e!==0)console.error(e)}}
+$('#go').onclick=()=>{$('#setup').classList.add('hide');$('#play').classList.remove('hide');run()};
+$('#pz').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶ Continuar':'⏸ Pausa'};
+$('#rs').onclick=()=>run(0);
+$('#bk').onclick=()=>{cur++;$('#play').classList.add('hide');$('#setup').classList.remove('hide')};
+$('#nm').onchange=fillCls;$('#cls').onchange=fillAula;fillCls();
+</script>
+</body>
+</html>
